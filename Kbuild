@@ -127,7 +127,7 @@ dtbo-$(CONFIG_ARCH_PARROT) += parrot-audio.dtbo \
                  parrot-lite-audio-qrd.dtbo \
                  parrot-audio-qrd.dtbo \
                  parrot-audio-qrd-wcn6750.dtbo \
-                 parrot-audio-qrd-wcn6755.dts \
+                 parrot-audio-qrd-wcn6755.dtbo \
                  parrot-audio-atp.dtbo
 
 ifeq ($(CONFIG_ARCH_SHIKRA), y)
