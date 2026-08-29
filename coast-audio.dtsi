@@ -161,8 +161,9 @@
 	};
 
 	art_snd: sound {
+		swr-haptics-unsupported;
 		compatible = "qcom,art-asoc-snd";
-		qcom,mi2s-audio-intf = <0>;
+		qcom,mi2s-audio-intf = <1>;
 		qcom,tdm-audio-intf = <1>;
 		qcom,wsa885x-tdm = <1>;
 		qcom,wsa885x-tdm-tert;

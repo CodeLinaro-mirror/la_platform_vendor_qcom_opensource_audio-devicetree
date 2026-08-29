@@ -60,6 +60,12 @@
 
 &wcd939x_codec {
 	status = "okay";
+	qcom,rx_swr_ch_map = <0 HPH_L 0x1 0 HPH_L>,
+			<0 HPH_R 0x2 0 HPH_R>, <1 CLSH 0x1 0 CLSH>,
+			<2 COMP_L 0x1 0 COMP_L>, <2 COMP_R 0x2 0 COMP_R>,
+			<3 LO 0x1 0 LO>, <4 DSD_L 0x1 0 DSD_L>,
+			<4 DSD_R 0x2 0 DSD_R>;
+
 	cdc-vdd-rx-supply = <&L7B>;
 	qcom,cdc-vdd-rx-voltage = <1800000 1800000>;
 	qcom,cdc-vdd-rx-current = <45010>;
@@ -195,10 +201,10 @@
 				  <&lpass_cdc>, <&lpass_bt_swr>;
 	qcom,msm-mbhc-hs-mic-max-threshold-mv = <1670>;
 	asoc-codec  = <&stub_codec>, <&lpass_cdc>,
-				<&rx_swr_haptics>, <&wcd939x_codec>, <&qmp01>, <&qmp02>,
+				<&wcd939x_codec>, <&qmp01>, <&qmp02>,
 			<&qmp03>, <&qmp04>, <&wsa885x_i2c>;
 	asoc-codec-names = "msm-stub-codec.1", "lpass-cdc",
-				"swr-haptics", "wcd939x_codec", "qmp-dmic.01", "qmp-dmic.02",
+				"wcd939x_codec", "qmp-dmic.01", "qmp-dmic.02",
 				"qmp-dmic.03", "qmp-dmic.04", "wsa885x_i2c";
 	qcom,audio-routing =
 		"TX DMIC0", "Digital Mic0",
