@@ -222,13 +222,11 @@
 };
 
 &swr1 {
-	clock-names = "lpass_audio_hw_vote";
-	clocks = <&lpass_audio_hw_vote 0>;
+	status = "disabled";
 };
 
 &swr0 {
-	clock-names = "lpass_audio_hw_vote";
-	clocks = <&lpass_audio_hw_vote 0>;
+	status = "disabled";
 };
 
 &aliases {
@@ -279,6 +277,7 @@
 	qcom,msm_audio_ssr_devs = <&audio_gpr>,
 					<&lpass_cdc>;
 	qcom,max98091-supported;
+	qcom,wcd-disabled = <1>;
 	qcom,wsa885x-tdm = <0>;
 
 	asoc-codec  = <&stub_codec>, <&lpass_cdc>, <&max98091>;
