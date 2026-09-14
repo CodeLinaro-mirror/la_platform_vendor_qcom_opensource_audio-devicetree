@@ -70,7 +70,8 @@ dtbo-y += art-audio.dtbo \
                 pebble-audio-qrd.dtbo \
                 pebble-audio-rcm.dtbo \
                 pebble-audio-rcm-hamilton.dtbo \
-                pebble-audio-atp.dtbo
+                pebble-audio-atp.dtbo \
+                pebble-audio-hdk.dtbo
 endif
 
 ifeq ($(CONFIG_ARCH_X1E80100), y)
