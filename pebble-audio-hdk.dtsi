@@ -26,6 +26,12 @@
 	status = "disabled";
 };
 
+&va_macro {
+	va-vdd-micb-supply = <&L10B>;
+	qcom,va-vdd-micb-voltage = <1800000 1800000>;
+	qcom,va-vdd-micb-current = <5000>;
+};
+
 &art_snd {
 	qcom,model = "pebble-hdk-snd-card";
 	swr-haptics-unsupported;
@@ -61,13 +67,13 @@
 		"VA AMIC5", "Analog Mic5",
 		"VA AMIC5", "VA MIC BIAS4",
 		"TX DMIC0", "Digital Mic0",
-		"TX DMIC0", "MIC BIAS1",
+		"TX DMIC0", "VA MIC BIAS",
 		"TX DMIC1", "Digital Mic1",
-		"TX DMIC1", "MIC BIAS1",
+		"TX DMIC1", "VA MIC BIAS",
 		"TX DMIC2", "Digital Mic2",
-		"TX DMIC2", "MIC BIAS3",
+		"TX DMIC2", "VA MIC BIAS",
 		"TX DMIC3", "Digital Mic3",
-		"TX DMIC3", "MIC BIAS3",
+		"TX DMIC3", "VA MIC BIAS",
 		"IN1_HPHL", "HPHL_OUT",
 		"IN2_HPHR", "HPHR_OUT",
 		"IN3_EAR", "AUX_OUT",
@@ -82,11 +88,11 @@
 		"VA_AIF2 CAP", "VA_SWR_CLK",
 		"VA_AIF3 CAP", "VA_SWR_CLK",
 		"VA DMIC0", "Digital Mic0",
+		"VA DMIC0", "VA MIC BIAS",
 		"VA DMIC1", "Digital Mic1",
+		"VA DMIC1", "VA MIC BIAS",
 		"VA DMIC2", "Digital Mic2",
+		"VA DMIC2", "VA MIC BIAS",
 		"VA DMIC3", "Digital Mic3",
-		"VA DMIC0", "VA MIC BIAS1",
-		"VA DMIC1", "VA MIC BIAS1",
-		"VA DMIC2", "VA MIC BIAS3",
-		"VA DMIC3", "VA MIC BIAS3";
+		"VA DMIC3", "VA MIC BIAS";
 };
