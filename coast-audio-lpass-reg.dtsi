@@ -57,11 +57,16 @@
 	qcom,swr-master-version = <0x01070000>;
 	clock-names = "lpass_audio_hw_vote";
 	clocks = <&lpass_audio_hw_vote 0>;
+	qcom,swr-port-mapping = <1 HPH_L 0x1>,
+			<1 HPH_R 0x2>, <2 CLSH 0x1>,
+			<3 COMP_L 0x1>, <3 COMP_R 0x2>,
+			<4 LO 0x1>, <5 DSD_L 0x1>,
+			<5 DSD_R 0x2>, <6 PCM_OUT1 0x01>;
 };
 
 &swr2 {
 	swrm-io-base = <0x33B0000 0x0>;
-	interrupts = <GIC_SPI 722 IRQ_TYPE_LEVEL_HIGH>,
+	interrupts = <GIC_SPI 721 IRQ_TYPE_LEVEL_HIGH>,
 		<GIC_SPI 520 IRQ_TYPE_LEVEL_HIGH>;
 	qcom,swr-master-version = <0x01070000>;
 	qcom,swr-port-mapping = <1 SWRM_TX1_CH1 0x1>, <1 SWRM_TX1_CH2 0x2>,
