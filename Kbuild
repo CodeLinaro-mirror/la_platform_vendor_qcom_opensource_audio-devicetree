@@ -159,6 +159,10 @@ dtbo-y += coast-audio.dtbo \
                 coast-audio-atp.dtbo
 endif
 
+ifeq ($(CONFIG_ARCH_KALAMA), y)
+dtbo-y += kalama-audio.dtbo \
+kalama-audio-rb5-gen2-dvt.dtbo
+endif
  always-y    := $(dtb-y) $(dtbo-y)
  subdir-y    := $(dts-dirs)
  clean-files    := *.dtb *.dtbo
