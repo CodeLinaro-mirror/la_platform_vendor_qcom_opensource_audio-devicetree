@@ -24,6 +24,7 @@ dtbo-y += sun-audio.dtbo \
                 sun-audio-mtp-qmp.dtbo \
                 sun-audio-qrd.dtbo \
                 sun-audio-hdk.dtbo \
+                sun-audio-evk.dtbo \
                 sun-audio-qrd-sku2.dtbo \
                 sun-audio-atp.dtbo \
                 sun-audio-rcm.dtbo \
@@ -80,6 +81,7 @@ dtbo-y += yupik-iot-audio.dtbo \
                 yupikp-iot-audio-idp-overlay.dtbo \
                 yupikp-iot-audio-idps-amoled-overlay.dtbo \
                 yupikp-iot-audio-qrd-overlay.dtbo \
+                yupik-iot-audio-rb3-gen2-ptz-overlay.dtbo \
                 yupik-iot-audio-rb3-gen2-ck-overlay.dtbo \
                 yupik-iot-audio-rb3-gen2-vk-overlay.dtbo \
                 yupik-iot-audio-rb3-gen2-vc-overlay.dtbo \
