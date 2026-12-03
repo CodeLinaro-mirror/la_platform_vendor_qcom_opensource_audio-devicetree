@@ -342,6 +342,147 @@
 			};
 		};
 	};
+
+	pmx_tri_mi2s_aux {
+		tri_ws_sleep: tri_ws_sleep {
+			mux {
+				pins = "gpio127";
+				function = "gpio";
+			};
+
+			config {
+				pins = "gpio127";
+				drive-strength = <2>;	/* 2 mA */
+				bias-pull-down;		/* PULL DOWN */
+				input-enable;
+			};
+		};
+
+		tri_sck_sleep: tri_sck_sleep {
+			mux {
+				pins = "gpio130";
+				function = "gpio";
+			};
+
+			config {
+				pins = "gpio130";
+				drive-strength = <2>;	/* 2 mA */
+				bias-pull-down;		/* PULL DOWN */
+				input-enable;
+			};
+		};
+
+		tri_dout_sleep: tri_dout_sleep {
+			mux {
+				pins = "gpio129";
+				function = "gpio";
+			};
+
+			config {
+				pins = "gpio129";
+				drive-strength = <2>;	/* 2 mA */
+				bias-pull-down;		/* PULL DOWN */
+				input-enable;
+			};
+		};
+
+		tri_ws_active_master: tri_ws_active_master {
+			mux {
+				pins = "gpio127";
+				function = "i2s2_ws";
+			};
+
+			config {
+				pins = "gpio127";
+				drive-strength = <8>;	/* 8 mA */
+				bias-disable;		/* NO PULL*/
+				output-high;
+			};
+		};
+
+		tri_sck_active_master: tri_sck_active_master {
+			mux {
+				pins = "gpio130";
+				function = "i2s2_sck";
+			};
+
+			config {
+				pins = "gpio130";
+				drive-strength = <8>;	/* 8 mA */
+				bias-disable;		/* NO PULL*/
+				output-high;
+			};
+		};
+
+		tri_ws_active_slave: tri_ws_active_slave {
+			mux {
+				pins = "gpio127";
+				function = "i2s2_ws";
+			};
+
+			config {
+				pins = "gpio127";
+				drive-strength = <8>;	/* 8 mA */
+				bias-disable;		/* NO PULL*/
+			};
+		};
+
+		tri_sck_active_slave: tri_sck_active_slave {
+			mux {
+				pins = "gpio130";
+				function = "i2s2_sck";
+			};
+
+			config {
+				pins = "gpio130";
+				drive-strength = <8>;	/* 8 mA */
+				bias-disable;		/* NO PULL*/
+			};
+		};
+
+		tri_dout_active: tri_dout_active {
+			mux {
+				pins = "gpio129";
+				function = "i2s2_data1";
+			};
+
+			config {
+				pins = "gpio129";
+				drive-strength = <8>;	/* 8 mA */
+				bias-disable;		/* NO PULL*/
+				output-high;
+			};
+		};
+	};
+
+	pmx_tri_mi2s_aux_din {
+		tri_din_sleep: tri_din_sleep {
+			mux {
+				pins = "gpio128";
+				function = "gpio";
+			};
+
+			config {
+				pins = "gpio128";
+				drive-strength = <2>;	/* 2 mA */
+				bias-pull-down;		/* PULL DOWN */
+				input-enable;
+			};
+		};
+
+		tri_din_active: tri_din_active {
+			mux {
+				pins = "gpio128";
+				function = "i2s2_data0";
+			};
+
+			config {
+				pins = "gpio128";
+				drive-strength = <8>;	/* 8 mA */
+				bias-disable;		/* NO PULL */
+			};
+		};
+	};
 };
 
 &soc {
@@ -453,6 +594,41 @@
 				&sec_din_sleep>;
 		qcom,mi2s-auxpcm-cdc-gpios;
 	};
+
+	tert_master_slave: tert_master_slave_pinctrl {
+		compatible = "qcom,msm-cdc-pinctrl";
+		pinctrl-names = "aud_active", "aud_sleep", "aud_alt_active";
+		pinctrl-0 = <&tri_ws_active_master
+				&tri_sck_active_master
+				&tri_dout_active
+				&tri_din_active>;
+		pinctrl-1 = <&tri_ws_sleep
+				&tri_sck_sleep
+				&tri_dout_sleep
+				&tri_din_sleep>;
+		pinctrl-2 = <&tri_ws_active_slave
+				&tri_sck_active_slave
+				&tri_dout_active
+				&tri_din_active>;
+		qcom,mi2s-auxpcm-cdc-gpios;
+	};
+
+	tert_slave: tert_slave_pinctrl {
+		status = "disabled";
+		compatible = "qcom,msm-cdc-pinctrl";
+		pinctrl-names = "aud_active", "aud_sleep";
+		pinctrl-0 = <&tri_ws_active_slave
+				&tri_sck_active_slave
+				&tri_dout_active
+				&tri_din_active>;
+		pinctrl-1 = <&tri_ws_sleep
+				&tri_sck_sleep
+				&tri_dout_sleep
+				&tri_din_sleep>;
+		qcom,mi2s-auxpcm-cdc-gpios;
+	};
+
+
 };
 
 &soc {
@@ -487,6 +663,8 @@
 		qcom,prim_mi2s_aux_slave = <&prim_slave>;
 		qcom,sec_mi2s_aux_master = <&sec_master_slave>;
 		qcom,sec_mi2s_aux_slave = <&sec_slave>;
+		qcom,tert_mi2s_aux_master = <&tert_master_slave>;
+		qcom,tert_mi2s_aux_slave = <&tert_slave>;
 
 		pinctrl-names = "default";
 		pinctrl-0 = <&i2s_mclk_active>;
